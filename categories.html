@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - E-Commerce Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="images.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .categories-page {
+            padding: var(--spacing-xl) 0;
+            min-height: 80vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .category-card {
+            position: relative;
+            height: 400px;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .category-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .category-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            transition: transform 0.5s ease;
+        }
+
+        .category-card:hover .category-card-img {
+            transform: scale(1.1);
+            opacity: 0.4;
+        }
+
+        .category-card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--spacing-xl);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .category-card-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .category-card-desc {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .explore-btn {
+            align-self: flex-start;
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .category-card:hover .explore-btn {
+            background: white;
+            color: black;
+        }
+    </style>
+</head>
+
+<body class="categories-body">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <a href="index.html" class="back-link"
+                        style="color: white; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-arrow-left"></i> Home
+                    </a>
+                </div>
+                <div class="nav-right">
+                    <button class="cart-btn" onclick="location.href='cart.html'">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                    </button>
+                    <button class="user-btn" onclick="location.href='profile.html'">
+                        <img src="https://ui-avatars.com/api/?name=Aditya&background=4F46E5&color=fff" alt="User"
+                            class="user-avatar">
+                        <span>Aditya</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="categories-page">
+        <div class="container">
+            <div class="page-header">
+                <h1 style="font-size: 3rem; margin-bottom: 10px;">Browse Collections</h1>
+                <p style="opacity: 0.7; font-size: 1.2rem;">Choose your style from our carefully curated categories.</p>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card" onclick="location.href='index.html?cat=Electronics'">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600" class="category-card-img"
+                        alt="Electronics">
+                    <div class="category-card-content">
+                        <h2 class="category-card-title">Electronics</h2>
+                        <p class="category-card-desc">Future-ready high performance gadgets and hardware.</p>
+                        <span class="explore-btn">Shop Now</span>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="location.href='index.html?cat=Apparel'">
+                    <img src="https://images.unsplash.com/photo-1445205170230-053b830c6050?w=600"
+                        class="category-card-img" alt="Apparel">
+                    <div class="category-card-content">
+                        <h2 class="category-card-title">Apparel</h2>
+                        <p class="category-card-desc">Modern style meets comfort in our fashion collection.</p>
+                        <span class="explore-btn">Shop Now</span>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="location.href='index.html?cat=Footwear'">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" class="category-card-img"
+                        alt="Footwear">
+                    <div class="category-card-content">
+                        <h2 class="category-card-title">Footwear</h2>
+                        <p class="category-card-desc">Step into style with our premium shoe collection.</p>
+                        <span class="explore-btn">Shop Now</span>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="location.href='index.html?cat=Accessories'">
+                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600" class="category-card-img"
+                        alt="Accessories">
+                    <div class="category-card-content">
+                        <h2 class="category-card-title">Accessories</h2>
+                        <p class="category-card-desc">The perfect details to complete your premium look.</p>
+                        <span class="explore-btn">Shop Now</span>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="location.href='index.html?cat=Home%20%26%20Living'">
+                    <img src="https://images.unsplash.com/photo-1583847268964-b28dc2f51ac9?w=600"
+                        class="category-card-img" alt="Home & Living">
+                    <div class="category-card-content">
+                        <h2 class="category-card-title">Home & Living</h2>
+                        <p class="category-card-desc">Modern essentials for your contemporary living space.</p>
+                        <span class="explore-btn">Shop Now</span>
+                    </div>
+                </div>
+
+                <div class="category-card" onclick="location.href='index.html'">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600"
+                        class="category-card-img" alt="All">
+                    <div class="category-card-content">
+                        <h2 class="category-card-title">All Products</h2>
+                        <p class="category-card-desc">The complete catalog for every need and desire.</p>
+                        <span class="explore-btn">Shop Now</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateWishlistBadge();
+        });
+    </script>
+</body>
+
+</html>

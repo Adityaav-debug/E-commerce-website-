@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya's Premium E-Commerce Website</title>
+    <meta name="description"
+        content="Kind of all stack online store to showcase your skills. Browse our featured products including MacBook Pro M1, Sony WH-1000XM4, Nike Air Max Sneakers, and Canon EOS R.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="images.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <div class="nav-search-container">
+                        <i class="fas fa-search search-icon-nav"></i>
+                        <input type="text" class="nav-search-input" placeholder="Search products...">
+                    </div>
+                </div>
+
+                <div class="nav-center">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="#shop" class="nav-link">Shop</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="#" class="nav-link" id="aboutBtn">About</a>
+                </div>
+
+                <div class="nav-right">
+                    <button class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        Cart
+                    </button>
+                    <button class="search-icon-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="wishlist-btn">
+                        <i class="far fa-heart"></i>
+                        <span class="wishlist-count">0</span>
+                    </button>
+                    <button class="user-btn" onclick="location.href='profile.html'">
+                        <img src="https://ui-avatars.com/api/?name=Aditya&background=4F46E5&color=fff" alt="User"
+                            class="user-avatar">
+                        <span>Aditya</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">E-Commerce Website</h1>
+                    <p class="hero-description"
+                        style="margin: 20px 0; opacity: 0.9; line-height: 1.6; font-size: 1.1rem;">
+                        Experience the future of online shopping with our cutting-edge selection.
+                    </p>
+                    <div class="hero-search">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" placeholder="Search products">
+                        <button class="search-submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="product-showcase">
+                        <img src="images/hero-camera.png" alt="Camera" class="showcase-camera" id="camera">
+                        <img src="images/hero-headphones.png" alt="Headphones" class="showcase-headphones"
+                            id="headphones">
+                        <img src="images/hero-laptop.png" alt="Laptop" class="showcase-laptop" id="laptop">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Website Info Section -->
+    <section class="website-info" id="websiteInfo"
+        style="padding: 60px 0; background: rgba(255,255,255,0.02); border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;">
+                <div class="info-card">
+                    <i class="fas fa-rocket"
+                        style="font-size: 2rem; color: var(--light-purple); margin-bottom: 15px;"></i>
+                    <h3>Tech-First Shopping</h3>
+                    <p style="opacity: 0.6; font-size: 0.9rem; line-height: 1.6;">Built with the latest technology
+                        stacks including Node.js and MongoDB to provide a lightning-fast shopping experience.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-shield-alt"
+                        style="font-size: 2rem; color: var(--light-purple); margin-bottom: 15px;"></i>
+                    <h3>Secure & Reliable</h3>
+                    <p style="opacity: 0.6; font-size: 0.9rem; line-height: 1.6;">Your data security is our
+                        priority.
+                        Every transaction and personal detail is handled with industry-standard encryption.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-globe"
+                        style="font-size: 2rem; color: var(--light-purple); margin-bottom: 15px;"></i>
+                    <h3>Global Market Insights</h3>
+                    <p style="opacity: 0.6; font-size: 0.9rem; line-height: 1.6;">We use smart data aggregation to
+                        provide you with the best market prices and trending analysis globally.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured/Search Results Section (Hidden by default) -->
+    <section class="featured-products search-results-section" style="display: none; padding-top: 20px;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Search Results</h2>
+                <div class="filter-tabs">
+                    <button class="tab-btn">Latest</button>
+                    <button class="tab-btn active">Popular</button>
+                    <button class="tab-btn">Electronics</button>
+                    <button class="tab-btn">Apparel</button>
+                    <button class="tab-btn">Footwear</button>
+                    <button class="tab-btn">Accessories</button>
+                    <button class="tab-btn">Home & Living</button>
+                </div>
+            </div>
+            <div class="products-grid main-products-grid">
+                <!-- Search/Filter results populate here -->
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

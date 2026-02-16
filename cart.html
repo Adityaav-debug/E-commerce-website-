@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - E-Commerce Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="images.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-page {
+            padding: var(--spacing-xl) 0;
+            min-height: 80vh;
+        }
+
+        .cart-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-xl);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .cart-header {
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: var(--spacing-md);
+        }
+
+        .cart-item-row {
+            display: grid;
+            grid-template-columns: 100px 1fr auto auto auto;
+            align-items: center;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .qty-btn:hover {
+            opacity: 1;
+        }
+
+        .cart-summary {
+            margin-top: var(--spacing-xl);
+            text-align: right;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-lg);
+        }
+
+        .total-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: var(--spacing-xl);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--light-purple);
+            text-decoration: none;
+            margin-bottom: var(--spacing-lg);
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body class="cart-body">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Shop</a>
+                </div>
+                <div class="nav-right">
+                    <button class="user-btn" onclick="location.href='profile.html'">
+                        <img src="https://ui-avatars.com/api/?name=Aditya&background=4F46E5&color=fff" alt="User"
+                            class="user-avatar">
+                        <span>Aditya</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-page">
+        <div class="container">
+            <div class="cart-container">
+                <div class="cart-header">
+                    <h1>Shopping Cart</h1>
+                </div>
+
+                <div id="cartItemsContainer">
+                    <!-- Items will be loaded by script -->
+                </div>
+
+                <div class="cart-summary" id="cartSummary">
+                    <div class="total-label">Subtotal</div>
+                    <div class="total-price" id="cartTotalPrice">$0.00</div>
+                    <button class="checkout-btn">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Specific cart page loading logic override
+        document.addEventListener('DOMContentLoaded', async function () {
+            if (window.location.pathname.includes('cart.html')) {
+                await loadCartPage();
+            }
+        });
+
+        async function loadCartPage() {
+            try {
+                const response = await fetch(`${API_URL}/cart/${USER_ID}`);
+                const cartData = await response.json();
+                const items = cartData.items || [];
+
+                const container = document.getElementById('cartItemsContainer');
+                const summary = document.getElementById('cartSummary');
+
+                if (items.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-cart">
+                            <i class="fas fa-shopping-basket" style="font-size: 4rem; opacity: 0.3; margin-bottom: 1rem;"></i>
+                            <h2>Your cart is empty</h2>
+                            <p style="margin-top: 1rem; opacity: 0.7;">Add some amazing items to get started!</p>
+                            <a href="index.html" class="checkout-btn" style="display:inline-block; margin-top: 2rem; text-decoration: none;">Continue Shopping</a>
+                        </div>
+                    `;
+                    summary.style.display = 'none';
+                    return;
+                }
+
+                container.innerHTML = '';
+                items.forEach(item => {
+                    // Extract the string ID safely regardless of population
+                    const productId = item.productId._id ? item.productId._id.toString() : item.productId.toString();
+
+                    const row = document.createElement('div');
+                    row.className = 'cart-item-row';
+                    row.innerHTML = `
+                        <img src="${item.image.startsWith('http') ? item.image : '/images/' + item.image}" 
+                             class="cart-item-img" alt="${item.name}" 
+                             onerror="handleImageError(this, '${item.image}')">
+                        <div>
+                            <div class="cart-item-name">${item.name}</div>
+                            <div style="opacity: 0.6; font-size: 0.9rem;">Price: $${item.price.toFixed(2)}</div>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="updateQty('${productId}', ${item.quantity - 1})">-</button>
+                            <span class="qty-val" style="font-weight: 700; min-width: 25px; text-align: center;">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQty('${productId}', ${item.quantity + 1})">+</button>
+                        </div>
+                        <div style="font-weight: 700; font-size: 1.1rem; color: var(--pink); min-width: 100px; text-align: right;">
+                            $${(item.price * item.quantity).toFixed(2)}
+                        </div>
+                        <button class="delete-btn" data-id="${productId}" style="background:none; border:none; color:#EF4444; cursor:pointer; font-size: 1.1rem; padding-left: 10px;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    container.appendChild(row);
+                });
+
+                // Attach events to delete buttons
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.onclick = function () {
+                        const id = this.getAttribute('data-id');
+                        deleteCartItem(id);
+                    };
+                });
+
+                document.getElementById('cartTotalPrice').textContent = `$${cartData.totalPrice.toFixed(2)}`;
+            } catch (error) {
+                console.error('Error loading cart page:', error);
+            }
+        }
+
+        async function updateQty(productId, newQty) {
+            if (newQty < 1) return;
+            try {
+                await fetch(`${API_URL}/cart/${USER_ID}/update/${productId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ quantity: newQty })
+                });
+                loadCartPage();
+            } catch (e) { console.error(e); }
+        }
+
+        function handleImageError(img, url) {
+            console.error('❌ Failed to load image:', url || img.src);
+            img.src = 'https://placehold.co/200x200?text=No+Image';
+            img.onerror = null;
+        }
+
+        async function deleteCartItem(productId) {
+            console.log('🗑️ Deleting item:', productId);
+            try {
+                await fetch(`${window.API_URL}/cart/${window.USER_ID}/remove/${productId}`, { method: 'DELETE' });
+                loadCartPage();
+            } catch (e) {
+                console.error('Delete error:', e);
+            }
+        }
+
+        async function processCheckout() {
+            try {
+                const response = await fetch(`${API_URL}/cart/${USER_ID}/clear`, { method: 'DELETE' });
+                if (response.ok) {
+                    alert('🎉 Order placed successfully! Thank you for shopping with us.');
+                    window.location.href = 'index.html';
+                }
+            } catch (e) {
+                console.error('Checkout error:', e);
+            }
+        }
+
+        document.querySelector('.checkout-btn').addEventListener('click', processCheckout);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+/* Placeholder images - Using Unsplash for high-quality product photos */
+
+/* You can replace these with your own images later */
+
+/* Hero Section Images */
+#camera {
+    content: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&h=400&fit=crop');
+}
+
+#headphones {
+    content: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop');
+}
+
+#laptop {
+    content: url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop');
+}
+
+#phone {
+    content: url('https://images.unsplash.com/photo-1592286927505-2fd0c6f0d3c4?w=300&h=400&fit=crop');
+}
+
+/* Product Images */
+#product1,
+#product5 {
+    content: url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop');
+}
+
+#product2,
+#product6 {
+    content: url('https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400&h=400&fit=crop');
+}
+
+#product3,
+#product7 {
+    content: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop');
+}
+
+#product4,
+#product8 {
+    content: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&h=400&fit=crop');
+}

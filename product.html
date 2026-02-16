@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - E-Commerce Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="images.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .product-detail-page {
+            padding: var(--spacing-xl) 0;
+            min-height: 80vh;
+        }
+
+        .detail-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-xl);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-xl);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 500px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .detail-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .detail-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .detail-price {
+            font-size: 2rem;
+            color: var(--light-purple);
+            font-weight: 600;
+        }
+
+        .detail-desc {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.8;
+            margin: var(--spacing-md) 0;
+        }
+
+        .detail-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: auto;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cart {
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            color: white;
+            border: none;
+            flex: 1;
+        }
+
+        .btn-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn-wishlist {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-wishlist:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md);
+        }
+
+        .spec-item {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .spec-item b {
+            opacity: 1;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .detail-card {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body class="product-detail-body">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <a href="index.html" class="back-link"
+                        style="color: white; text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-arrow-left"></i> Home
+                    </a>
+                </div>
+                <div class="nav-right">
+                    <button class="cart-btn" onclick="location.href='cart.html'">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                    </button>
+                    <button class="wishlist-btn">
+                        <i class="far fa-heart"></i>
+                        <span class="wishlist-count">0</span>
+                    </button>
+                    <button class="user-btn" onclick="location.href='profile.html'">
+                        <img src="https://ui-avatars.com/api/?name=Aditya&background=4F46E5&color=fff" alt="User"
+                            class="user-avatar">
+                        <span>Aditya</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="product-detail-page">
+        <div class="container">
+            <div id="productDetailContainer">
+                <div style="text-align: center; padding: 100px;">
+                    <i class="fas fa-circle-notch fa-spin" style="font-size: 3rem; color: var(--light-purple);"></i>
+                    <p style="margin-top: 20px;">Loading product details...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!productId) {
+                location.href = 'index.html';
+                return;
+            }
+            await loadProductDetail();
+            // Initialize wishlist count from global script
+            updateWishlistBadge();
+        });
+
+        async function loadProductDetail() {
+            try {
+                const response = await fetch(`${API_URL}/products/${productId}`);
+                if (!response.ok) throw new Error('Product not found');
+                const product = await response.json();
+
+                const container = document.getElementById('productDetailContainer');
+                const stars = generateStars(product.rating || 4.5);
+
+                container.innerHTML = `
+                    <div class="detail-card">
+                        <div class="detail-image">
+                            <img src="${product.image.startsWith('http') ? product.image : '/images/' + product.image}" 
+                                 alt="${product.name}"
+                                 onerror="handleImageError(this, '${product.image}')">
+                        </div>
+                        <div class="detail-info">
+                            <span class="category-badge" style="background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 20px; align-self: flex-start; font-size: 0.8rem;">${product.category}</span>
+                            <h1 class="detail-name">${product.name}</h1>
+                            <div class="detail-rating">
+                                <div class="stars">${stars}</div>
+                                <span style="opacity:0.6">(${product.reviews || 0} customer reviews)</span>
+                            </div>
+                            <div class="detail-price">$${product.price.toFixed(2)}</div>
+                            <p class="detail-desc">${product.description || 'Elevate your experience with the ' + product.name + '. Designed for performance, style, and reliability. This product brings cutting-edge technology directly to your hands.'}</p>
+                            
+                            <div class="specs-grid">
+                                <div class="spec-item"><b>Warranty</b>1 Year Limited</div>
+                                <div class="spec-item"><b>Availability</b>${product.inStock ? 'In Stock' : 'Out of Stock'}</div>
+                                <div class="spec-item"><b>Category</b>${product.category}</div>
+                                <div class="spec-item"><b>Model</b>2024 Edition</div>
+                            </div>
+
+                            <!-- Smart Market Insights (Scraped Data) -->
+                            <div class="market-insights" style="margin-top: 25px; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                                <h3 style="font-size: 1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-chart-line" style="color: var(--light-purple);"></i>
+                                    Smart Market Insights
+                                </h3>
+                                <div class="comparison-list" style="display: flex; flex-direction: column; gap: 12px;">
+                                    ${product.comparisonPrices.map(comp => `
+                                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; opacity: 0.9;">
+                                            <span>${comp.site}</span>
+                                            <div style="display: flex; align-items: center; gap: 15px;">
+                                                <span style="opacity: 0.6; font-size: 0.8rem;">${comp.availability}</span>
+                                                <span style="font-weight: 600; color: ${comp.price >= product.price ? '#10B981' : '#EF4444'}">$${comp.price.toFixed(2)}</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: 0.85rem; opacity: 0.7;">Best Price Analysis</span>
+                                    <span class="badge" style="background: #10B981; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">
+                                        ${product.price <= Math.min(...product.comparisonPrices.map(p => p.price)) ? 'BEST PRICE TODAY' : 'MARKET AVERAGE'}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn-large btn-cart" onclick="handleAddToCart('${product._id}', '${product.name}', ${product.price}, '${product.image}')">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                                <button class="btn-large btn-wishlist" onclick="toggleDetailWishlist('${product._id}', this)">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.title = `${product.name} - E-Commerce Website`;
+            } catch (error) {
+                console.error(error);
+                document.getElementById('productDetailContainer').innerHTML = `
+                    <div style="text-align: center; padding: 100px;">
+                        <h2>Product not found</h2>
+                        <a href="index.html" class="checkout-btn" style="display:inline-block; margin-top:20px;">Return to Home</a>
+                    </div>
+                `;
+            }
+        }
+
+        async function handleAddToCart(id, name, price, img) {
+            const success = await addToCart(id, name, price, img);
+            if (success) {
+                const btn = document.querySelector('.btn-cart');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+                btn.style.background = '#10B981';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            }
+        }
+
+        async function toggleDetailWishlist(id, btn) {
+            const heart = btn.querySelector('i');
+            if (heart.classList.contains('far')) {
+                await addToWishlist(id);
+                heart.classList.replace('far', 'fas');
+                btn.style.color = '#EC4899';
+            } else {
+                await removeFromWishlist(id);
+                heart.classList.replace('fas', 'far');
+                btn.style.color = 'white';
+            }
+        }
+    </script>
+</body>
+
+</html>
